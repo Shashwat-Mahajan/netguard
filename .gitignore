@@ -47,3 +47,4 @@ data/lab/out/
 mlruns/
 mlflow.db
 data/*.tar
+data/research/lab_model/
