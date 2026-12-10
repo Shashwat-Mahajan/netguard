@@ -32,7 +32,7 @@ from processor.feature_schema import FlowFeatures  # noqa: E402
 DATA = ROOT / "data" / "lab" / "dataset"
 OUT = ROOT / "data" / "research" / "lab_model"
 TRAIN = ["benign1", "scan", "flood"]
-TEST = ["benign2", "connect", "flood8080"]
+TEST = ["benign2", "benign3", "connect", "flood8080"]
 NAMES = [FlowFeatures.LABEL_NAMES[i] for i in range(5)]
 
 
@@ -119,6 +119,10 @@ def main() -> int:
             f"{n:<18}{len(ys):>7}{NAMES[exp]:>10}"
             f"{res['central']:>11.1%}{res['lab']:>15.1%}"
         )
+
+    print("\nprediction counts [Benign, DoS, Probe, R2L, U2R]")
+    for n, r in rows.items():
+        print(f"{n:<18} central {r['central_pred']}   lab {r['lab_pred']}")
 
     Xt = np.load(d / "X_test_cicids.npy")
     yt = np.load(d / "y_test_cicids.npy")
